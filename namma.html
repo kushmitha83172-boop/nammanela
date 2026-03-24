@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ನಮ್ಮ ನೆಲ</title>
+    <link rel="stylesheet" href="namma.css">
+    <link rel="shortcut icon" href="./nammanelalogot.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="./nammanelalogo (1).png" alt="" height="60px">
+        </div>
+        <div class="nav-right">
+            <button class="date-btn large" id="todayBtn">Today Paper</button>
+            <button class="date-btn large" id="liveBtn">Live News</button>
+            <button class="date-btn large" id="aboutBtn">Contact</button>
+            <button class="date-btn large" id="contactBtn">Contact</button>
+
+            <button class="date-btn" id="calendarBtn">📅</button>
+            <div class="burger" id="burger">
+                ☰
+            </div>
+        </div>
+    </nav>
+    <!-- FLOATING PAPER DATE -->
+    <div id="paperBadge">
+        Today's Paper
+    </div>
+    <input type="date" id="datePicker" hidden>
+
+    <!-- SIDE MENU -->
+    <div class="side-menu" id="sideMenu">
+        <button class="date-btn" id="todayBtnMobile">Today's Paper</button>
+        <button class="date-btn" id="liveBtnMobile">Live News</button>
+        <button class="date-btn" id="aboutBtnMobile">About Us</button>
+        <button class="date-btn" id="contactBtnMobile">Contact</button>
+    </div>
+
+    <!-- Marquee Text -->
+    <div class="marquee-wrapper">
+        <marquee>ನಮ್ಮ ನೆಲ ಕನ್ನಡ ದಿನಪತ್ರಿಕೆ - ನಿಮ್ಮ ನೆಚ್ಚಿನ ಸುದ್ದಿ ಸಂಸ್ಥೆ...</marquee>
+    </div>
+
+    <!-- PAPER VIEWER -->
+    <section class="paper-section">
+        <div class="viewer-container">
+            <div id="pageIndicator">1</div>
+            <button id="prev" class="nav-btn left">❮</button>
+            <canvas id="pdf-render"></canvas>
+            <button id="next" class="nav-btn right">❯</button>
+        </div>
+    </section>
+
+    <!-- LIVE VIDEO -->
+    <section class="live-section">
+        <a href="#footer" style="text-decoration: none;">
+            <h2 class="live-heading">
+                Click for Live Video
+            </h2>
+        </a>
+        <div class="live-video">
+            <iframe src="https://www.youtube.com/embed/live_stream?channel=YOUR_CHANNEL_ID" allowfullscreen>
+            </iframe>
+        </div>
+    </section>
+
+  <!-- Footer section -->
+    <!-- social media section -->
+   <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <!-- Left Section with Logo and Company Info -->
+                <div class="footer-left">
+                    <div class="footer-logo">
+                        <img src="./nammanelalogo (1).png" alt="Namma Nela Logo" class="logo-image">
+                        <div class="logo-text">
+                            <h3>Namma Nela</h3>
+                            <p>Namma Nela - s a digital version of a printed newspaper that can be read online using a computer, tablet, or mobile device. It looks similar to the printed edition and allows users to flip through pages, zoom in, and read articles easily.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Company Information -->
+                    <div class="company-info">
+                        <h4>Namma Nela Digital</h4>
+                        <p class="company-tagline">Your Trusted Digital News Source</p>
+                        <div class="company-details">
+                            <div class="info-item">
+                                <i class="fas fa-newspaper"></i>
+                                <span>Daily News Updates</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>24/7 Coverage</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-globe"></i>
+                                <span>Raichur Focus</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-users"></i>
+                                <span>Trusted by Peoples</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Important Links Section -->
+                <div class="footer-section">
+                    <h4>Important Links</h4>
+                    <ul class="footer-links">
+                        <li>
+                            <i class="fas fa-chevron-right"></i>
+                            <a href="#privacy">Privacy Policy</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-chevron-right"></i>
+                            <a href="#terms">Terms And Conditions</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-chevron-right"></i>
+                            <a href="#disclaimer">Disclaimer Policy</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-chevron-right"></i>
+                            <a href="#cookies">Cookies Policy</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-chevron-right"></i>
+                            <a href="#dmca">DMCA Policy</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Latest Edition Section -->
+                <div class="footer-section">
+                    <h4>Latest Edition</h4>
+                    <ul class="edition-links" id="editionDates">
+                        <!-- Dates will be dynamically generated by JavaScript -->
+                    </ul>
+                </div>
+
+                <!-- Social Pages Section -->
+                <div class="footer-section">
+                    <h4>Social Pages</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-icon facebook" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon twitter" title="X (Twitter)">
+                            <i class="fab fa-x-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon instagram" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon linkedin" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-icon youtube" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Section -->
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>© 2026 | Powered By: ShaRa Technovate</p>
+                </div>
+                <div class="support">
+                    <p>Support - 10:00 AM - 8:00 PM (IST) <span class="live-video">Live Video</span></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Generate dates for last 7 days
+        function generateLast7Days() {
+            const editionDates = document.getElementById('editionDates');
+            const today = new Date();
+            const dates = [];
+            
+            for (let i = 0; i < 7; i++) {
+                const date = new Date(today);
+                date.setDate(today.getDate() - i);
+                
+                const day = date.getDate();
+                const month = date.toLocaleDateString('en-US', { month: 'short' });
+                const year = date.getFullYear();
+                
+                dates.push({
+                    day: day,
+                    month: month,
+                    year: year,
+                    fullDate: `${month} ${day} ${year}`
+                });
+            }
+            
+            // Clear existing content
+            editionDates.innerHTML = '';
+            
+            // Add dates to list
+            dates.forEach(dateObj => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <i class="fas fa-calendar"></i>
+                    <span>${dateObj.fullDate}</span>
+                `;
+                editionDates.appendChild(li);
+            });
+        }
+
+        // Initialize dates when page loads
+        document.addEventListener('DOMContentLoaded', generateLast7Days);
+        
+        // Update dates every day at midnight
+        function checkForNewDay() {
+            const now = new Date();
+            const lastUpdate = localStorage.getItem('lastDateUpdate');
+            const today = now.toDateString();
+            
+            if (lastUpdate !== today) {
+                generateLast7Days();
+                localStorage.setItem('lastDateUpdate', today);
+            }
+        }
+        
+        // Check for new day every minute
+        setInterval(checkForNewDay, 60000);
+        
+        // Initial check
+        checkForNewDay();
+    </script>
+</body>
+
+</html>
